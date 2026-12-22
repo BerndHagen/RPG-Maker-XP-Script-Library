@@ -38,6 +38,7 @@ jobs:
           SCRIPT_DESC["Transparent Menu System"]="Transparent Menu System with background visibility and improved window layouts"
           SCRIPT_DESC["Bestiary System"]="Bestiary System with enemy tracking, detailed stats, rewards, and visual representations"
           SCRIPT_DESC["Item Popup System"]="Item Popup System with slide-in windows for chest/event rewards, stacking support, and automatic item management"
+          SCRIPT_DESC["Side View Battle System"]="Side-View Battle System with walking 4x4 character graphics, melee movement, and ranged actions"
 
           get_desc() {
             local key="$1"

@@ -30,6 +30,7 @@ Each script maintains full compatibility with the standard RPG Maker XP framewor
 - **Transparent Menu System:** Menu scenes with background visibility and improved window layouts
 - **Bestiary System:** Enemy encyclopedia with detailed stats, rewards, and visual representations
 - **Item Popup System:** Compact popup window for chest/item rewards with automatic fade
+- **Side-View Battle System:** Side-view battles with walking 4x4 character graphics for party and enemies
 
 ### **Key Features**
 
@@ -96,8 +97,13 @@ Each script maintains full compatibility with the standard RPG Maker XP framewor
     - [Core Features](#core-features-9)
     - [Event Script Usage](#event-script-usage)
     - [Customization](#customization-5)
-13. [License](#license)
-14. [Screenshots](#screenshots)
+13. [Side-View Battle System](#side-view-battle-system)
+    - [Core Features](#core-features-10)
+    - [Melee and Ranged Actions](#melee-and-ranged-actions)
+    - [Enemy Graphics](#enemy-graphics)
+    - [Customization](#customization-6)
+14. [License](#license)
+15. [Screenshots](#screenshots)
 
 ## **Getting Started**
 
@@ -148,6 +154,7 @@ These scripts add entirely new functionality. In the Script Editor, right-click 
 | `Window_BGMList.rb` | Window_BGMList | `03-BGM-Player-Menu` |
 | `Scene_Bestiary.rb` | Scene_Bestiary | `10-Bestiary-System` |
 | `Window_ItemPopup.rb` | Window_ItemPopup | `11-Item-Popup-System` |
+| `Scene_SideViewBattle.rb` | Scene_SideViewBattle | `12-Side-View-Battle-System` |
 
 #### **Step-by-Step: Replacing an Existing Script**
 
@@ -727,6 +734,53 @@ SOUND_EFFECT = "002-System02"    # Sound when appearing
 GOLD_ICON = "032-Item01"         # Icon used for gold popups
 ```
 
+## **Side-View Battle System**
+
+Shows battles from the side with the 4x4 character graphics (such as `001-Fighter01`) for both the party and the enemies instead of the large battler pictures. Melee fighters walk up to their target, strike and return, while spell casters, archers and gunners act from a distance.
+
+**Required File:** `12-Side-View-Battle-System/Scene_SideViewBattle.rb`
+
+Insert it as a new entry above `Main`. The default `Scene_Battle`, `Game_Battler` and `Spriteset_Battle` scripts stay unchanged, and battle events, states, animations and damage formulas work as before.
+
+### Core Features
+- **Character Graphics:** Walking animation and facing direction for every battler, including large monsters
+- **Melee Movement:** The attacker walks to the target, strikes and walks back
+- **Ranged Actions:** Magic, items, bows and guns are used after a short step forward
+- **Reactions:** Knockback when hit, sidestep on a miss, victory pose at the end
+- **Knocked-Out Actors:** Stay on the ground until they are revived
+- **Automatic Formation:** Up to 8 enemies in two columns; front, middle and rear classes stand in different rows
+- **Target Selection:** Works with all four direction keys
+
+### Melee and Ranged Actions
+| Action | Behavior |
+|--------|----------|
+| Normal attack | Melee, except for `RANGED_WEAPONS` and `RANGED_ENEMIES` |
+| Skill with ATK-F above 0 | Melee, unless the user holds a ranged weapon |
+| Skill with ATK-F of 0 (magic) | Ranged |
+| Item | Ranged |
+
+Individual skills can be changed with `MELEE_SKILLS` and `RANGED_SKILLS`. The default IDs in `RANGED_WEAPONS` are the bows and guns of the default database, so adjust them if your weapon list is different.
+
+### Enemy Graphics
+An enemy uses the character graphic with the same file name as its battler graphic. The default monsters work without any setup. Other graphics can be assigned by enemy ID:
+
+```ruby
+ENEMY_CHARACTERS = { 1 => "053-Undead03", 2 => "050-Soldier02" }
+```
+
+If no character graphic is found, the battler picture is shown and moves in the same way. Pictures larger than `BATTLER_MAX_SIZE` are scaled down to fit the battlefield.
+
+### Customization
+```ruby
+RANGED_WEAPONS = (17..24).to_a      # Weapons that attack from a distance
+RANGED_ENEMIES = []                 # Enemies that attack from a distance
+MOVE_SPEED = 10                     # Walking speed in pixels per frame
+IDLE_FRAMES = 12                    # Idle animation speed (0: stand still)
+BATTLER_MAX_SIZE = 96               # Longest side of battler pictures (0: original size)
+ANIMATION_SCALE = 0.6               # Size of battle animations (1.0: full)
+USE_TROOP_POSITIONS = false         # true: enemy positions from the Troops tab
+```
+
 ## **License**
 
 This project is licensed under the **MIT License** - see the [LICENSE](LICENSE) file for details.
@@ -775,5 +829,13 @@ The following screenshots demonstrate the core functionality of each script, inc
   <tr>
     <td><a href="https://github.com/BerndHagen/RPG-Maker-XP-Script-Library/raw/main/images/img-rpgxp-message.png" target="_blank" rel="noopener noreferrer"><img src="https://github.com/BerndHagen/RPG-Maker-XP-Script-Library/raw/main/images/img-rpgxp-message.png" alt="Typewriter Message System" width="450"></a></td>
     <td><a href="https://github.com/BerndHagen/RPG-Maker-XP-Script-Library/raw/main/images/img-rpgxp-popup.png" target="_blank" rel="noopener noreferrer"><img src="https://github.com/BerndHagen/RPG-Maker-XP-Script-Library/raw/main/images/img-rpgxp-popup.png" alt="Item Popup System" width="450"></a></td>
+  </tr>
+  <tr>
+    <th>Script - Side-View Battle System</th>
+    <th></th>
+  </tr>
+  <tr>
+    <td><a href="https://github.com/BerndHagen/RPG-Maker-XP-Script-Library/raw/main/images/img-rpgxp-sideview.png" target="_blank" rel="noopener noreferrer"><img src="https://github.com/BerndHagen/RPG-Maker-XP-Script-Library/raw/main/images/img-rpgxp-sideview.png" alt="Side-View Battle System" width="450"></a></td>
+    <td></td>
   </tr>
 </table>
