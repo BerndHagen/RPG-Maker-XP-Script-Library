@@ -31,6 +31,7 @@ Each script maintains full compatibility with the standard RPG Maker XP framewor
 - **Bestiary System:** Enemy encyclopedia with detailed stats, rewards, and visual representations
 - **Item Popup System:** Compact popup window for chest/item rewards with automatic fade
 - **Side-View Battle System:** Side-view battles with walking 4x4 character graphics for party and enemies
+- **Map Enemy System:** Visible enemies that notice, chase and shoot at the player, start battles and drop items
 
 ### **Key Features**
 
@@ -102,8 +103,13 @@ Each script maintains full compatibility with the standard RPG Maker XP framewor
     - [Melee and Ranged Actions](#melee-and-ranged-actions)
     - [Enemy Graphics](#enemy-graphics)
     - [Customization](#customization-6)
-14. [License](#license)
-15. [Screenshots](#screenshots)
+14. [Map Enemy System](#map-enemy-system)
+    - [Core Features](#core-features-11)
+    - [Creating an Enemy](#creating-an-enemy)
+    - [Enemy Settings](#enemy-settings)
+    - [Customization](#customization-7)
+15. [License](#license)
+16. [Screenshots](#screenshots)
 
 ## **Getting Started**
 
@@ -155,6 +161,7 @@ These scripts add entirely new functionality. In the Script Editor, right-click 
 | `Scene_Bestiary.rb` | Scene_Bestiary | `10-Bestiary-System` |
 | `Window_ItemPopup.rb` | Window_ItemPopup | `11-Item-Popup-System` |
 | `Scene_SideViewBattle.rb` | Scene_SideViewBattle | `12-Side-View-Battle-System` |
+| `Game_MapEnemy.rb` | Game_MapEnemy | `13-Map-Enemy-System` |
 
 #### **Step-by-Step: Replacing an Existing Script**
 
@@ -781,6 +788,66 @@ ANIMATION_SCALE = 0.6               # Size of battle animations (1.0: full)
 USE_TROOP_POSITIONS = false         # true: enemy positions from the Troops tab
 ```
 
+## **Map Enemy System**
+
+Turns normal events into visible enemies, similar to Paper Mario. They walk around, notice the player, chase or throw projectiles, start a battle on contact and leave items behind when they are defeated. Every enemy is set up with a comment in its event, so no scripting is needed.
+
+**Required File:** `13-Map-Enemy-System/Game_MapEnemy.rb`
+
+### Core Features
+- **Sight:** Enemies notice the player in front of them; walls block their view
+- **Chase:** They find a way around obstacles, give up after a set distance and return to their place
+- **Projectiles:** Can be dodged, blocked by walls or jumped over with the Player Jump System
+- **First Turn:** Reaching an enemy from behind gives the party the first turn; being hit by a projectile or caught from behind gives it to the enemies
+- **Drops:** Items, weapons, armor and gold lie on the map until they are collected, even after saving and loading
+- **After an Escape:** The enemy is stunned for a moment, so the next battle does not start immediately
+- **Respawn:** When the map is entered again, after a set time or never
+- **Compatible:** Works with the default battle, the Side-View Battle System and the Item Popup System
+
+### Creating an Enemy
+1. Create an event and choose any character graphic
+2. Choose a movement type, for example **Random**
+3. Add a **Comment** to the event page:
+
+```
+<enemy>
+troop: 1
+sight: 5; chase: 8
+shoot: 4, Fireball
+drop: item 1, 50%
+```
+
+The comment window of RPG Maker XP holds 6 lines. For more settings, write several in one line separated by semicolons, or add another comment that also starts with `<enemy>`. The settings are also read from a **Script** command. The trigger of the event does not matter, and other commands on the page are not used. During a playtest, a message reports settings that are misspelled or incorrect.
+
+### Enemy Settings
+Only `troop` is required.
+
+| Setting | Description | Default |
+|---------|-------------|---------|
+| `troop: 1` | Troop ID; one of several IDs (`1, 2, 5`) is chosen at random | - |
+| `sight: 5` | Distance in tiles at which the player is noticed | 5 |
+| `view: around` | Notices the player on all sides instead of only in front | front |
+| `chase: 8` | Distance the enemy follows the player (`0`: stays in place) | 8 |
+| `speed: 4` | Movement speed while chasing (1-6) | event speed + 1 |
+| `shoot: 4, Fireball, 2` | Shooting distance, projectile and seconds between shots | no shots |
+| `drop: item 1 x2, 50%` | Drop with its chance; also `weapon 3`, `armor 2` or `gold 80`. Can be used repeatedly | no drops |
+| `respawn: map` | `map`, `never` or a number of seconds | map |
+| `switch: A` | Self switch (A-D) or switch ID that a victory turns on | none |
+| `escape: no` | The battle cannot be escaped | yes |
+| `lose: yes` | The game continues after a defeat | no |
+
+The included projectiles are `Fireball`, `Ice`, `Poison`, `Shadow` and `Stone`. The file name of a character graphic also works, for example `shoot: 4, 184-Light01`.
+
+### Customization
+```ruby
+NOTICE_FRAMES = 24                  # Pause after noticing the player
+LOSE_FRAMES = 80                    # Time until a hidden player is lost
+STUN_FRAMES = 120                   # Stun after an escaped battle
+SEE_OVER_TAGS = []                  # Terrain tags that do not block sight (e.g. water)
+TEXT_PLAYER_FIRST = "First strike!"
+TEXT_ENEMY_FIRST = "Surprise attack!"
+```
+
 ## **License**
 
 This project is licensed under the **MIT License** - see the [LICENSE](LICENSE) file for details.
@@ -832,10 +899,10 @@ The following screenshots demonstrate the core functionality of each script, inc
   </tr>
   <tr>
     <th>Script - Side-View Battle System</th>
-    <th></th>
+    <th>Script - Map Enemy System</th>
   </tr>
   <tr>
     <td><a href="https://github.com/BerndHagen/RPG-Maker-XP-Script-Library/raw/main/images/img-rpgxp-sideview.png" target="_blank" rel="noopener noreferrer"><img src="https://github.com/BerndHagen/RPG-Maker-XP-Script-Library/raw/main/images/img-rpgxp-sideview.png" alt="Side-View Battle System" width="450"></a></td>
-    <td></td>
+    <td><a href="https://github.com/BerndHagen/RPG-Maker-XP-Script-Library/raw/main/images/img-rpgxp-mapenemy.png" target="_blank" rel="noopener noreferrer"><img src="https://github.com/BerndHagen/RPG-Maker-XP-Script-Library/raw/main/images/img-rpgxp-mapenemy.png" alt="Map Enemy System" width="450"></a></td>
   </tr>
 </table>
