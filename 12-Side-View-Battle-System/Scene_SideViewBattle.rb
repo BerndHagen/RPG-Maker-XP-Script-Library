@@ -635,7 +635,7 @@ end
 #  so that battlers in front cover the ones behind them.
 #==============================================================================
 class Spriteset_Battle
-  unless method_defined?(:sideview_initialize)
+  unless method_defined?(:sideview_update)
     alias sideview_initialize initialize
     alias sideview_update update
   end
