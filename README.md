@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/BerndHagen/RPG-Maker-XP-Script-Library/releases"><img src="https://img.shields.io/github/v/release/BerndHagen/RPG-Maker-XP-Script-Library?include_prereleases&style=flat-square&color=4CAF50" alt="Latest Release"></a>&nbsp;&nbsp;<a href="https://github.com/BerndHagen/RPG-Maker-XP-Script-Library/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue?style=flat-square" alt="License"></a>&nbsp;&nbsp;<img src="https://img.shields.io/badge/Ruby-2.0+-red?style=flat-square" alt="Ruby Version">&nbsp;&nbsp;<img src="https://img.shields.io/badge/RPG%20Maker-XP-purple?style=flat-square" alt="RPG Maker Version">&nbsp;&nbsp;<img src="https://img.shields.io/badge/Status-Active-brightgreen?style=flat-square" alt="Status">&nbsp;&nbsp;<a href="https://github.com/BerndHagen/RPG-Maker-XP-Script-Library/issues"><img src="https://img.shields.io/github/issues/BerndHagen/RPG-Maker-XP-Script-Library?style=flat-square&color=orange" alt="Open Issues"></a>
+  <a href="https://github.com/BerndHagen/RPG-Maker-XP-Script-Library/releases"><img src="https://img.shields.io/github/v/release/BerndHagen/RPG-Maker-XP-Script-Library?include_prereleases&style=flat-square&color=4CAF50" alt="Latest Release"></a>&nbsp;&nbsp;<a href="https://github.com/BerndHagen/RPG-Maker-XP-Script-Library/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue?style=flat-square" alt="License"></a>&nbsp;&nbsp;<img src="https://img.shields.io/badge/Ruby-1.8.1-red?style=flat-square" alt="Ruby Version">&nbsp;&nbsp;<img src="https://img.shields.io/badge/RPG%20Maker-XP-purple?style=flat-square" alt="RPG Maker Version">&nbsp;&nbsp;<img src="https://img.shields.io/badge/Status-Active-brightgreen?style=flat-square" alt="Status">&nbsp;&nbsp;<a href="https://github.com/BerndHagen/RPG-Maker-XP-Script-Library/issues"><img src="https://img.shields.io/github/issues/BerndHagen/RPG-Maker-XP-Script-Library?style=flat-square&color=orange" alt="Open Issues"></a>
 </p>
 
 This collection provides **enhanced RPG Maker XP scripts** that improve existing default scripts with better gameplay mechanics and additional functionality. Originally developed for personal projects, these scripts are now shared with the community as open source resources for other game developers.
@@ -43,7 +43,7 @@ Each script maintains full compatibility with the standard RPG Maker XP framewor
 ### **Compatibility**
 
 - **RPG Maker:** RPG Maker XP
-- **Ruby Version:** 2.0+ (built-in with RPG Maker XP)
+- **Ruby Version:** 1.8.1 (RGSS1, built into RPG Maker XP)
 - **Platform:** Windows
 - **Dependencies:** None (uses standard RPG Maker XP framework only)
 
@@ -790,7 +790,7 @@ USE_TROOP_POSITIONS = false         # true: enemy positions from the Troops tab
 
 ## **Map Enemy System**
 
-Turns normal events into visible enemies, similar to Paper Mario. They walk around, notice the player, chase or throw projectiles, start a battle on contact and leave items behind when they are defeated. Every enemy is set up with a comment in its event, so no scripting is needed.
+Turns normal events into visible enemies. They walk around, notice the player, chase or throw projectiles, start a battle on contact and leave items behind when they are defeated. Every enemy is set up with a comment in its event, so no scripting is needed.
 
 **Required File:** `13-Map-Enemy-System/Game_MapEnemy.rb`
 
